@@ -103,73 +103,94 @@ h4,
 }
 
 /* Landing page project cards with repo icons */
-.kutzen-projects-grid {
+.sl-markdown-content .kutzen-projects-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
-  margin-bottom: 1rem;
+  margin-top: 1rem;
+  margin-bottom: 1.5rem;
 }
 
-.kutzen-project-card {
+@media (max-width: 768px) {
+  .sl-markdown-content .kutzen-projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.sl-markdown-content .kutzen-project-card {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  padding: 1.25rem;
-  border: 1px solid var(--sl-color-hairline);
+  gap: 0.75rem;
+  margin: 0 !important;
+  padding: 1.35rem;
+  border: 1px solid var(--border-subtle, var(--sl-color-hairline));
   border-radius: 0.5rem;
-  background-color: var(--sl-color-bg-nav);
-  color: var(--sl-color-text);
+  background-color: var(--bg-card, var(--sl-color-bg-sidebar));
+  color: var(--text-primary, var(--sl-color-text));
   text-decoration: none;
-  transition: border-color 180ms ease;
+  transition: border-color 180ms ease, transform 180ms ease;
 }
 
-.kutzen-project-card:hover {
+.sl-markdown-content .kutzen-project-card:hover {
   border-color: var(--sl-color-accent);
+  transform: translateY(-2px);
+  text-decoration: none;
 }
 
-.kutzen-project-card > * {
-  margin-top: 0 !important;
-  margin-bottom: 0 !important;
+.sl-markdown-content .kutzen-project-card > * {
+  margin: 0 !important;
 }
 
-.kutzen-project-head {
+.sl-markdown-content .kutzen-project-head {
   display: flex;
   align-items: center;
   gap: 0.75rem;
 }
 
-.kutzen-project-head > * {
+.sl-markdown-content .kutzen-project-head > * {
   margin: 0 !important;
 }
 
-.kutzen-project-head h3 {
+.sl-markdown-content .kutzen-project-head h3 {
   margin: 0 !important;
   font-size: 1.15rem;
   line-height: 1.2;
+  color: var(--text-primary, var(--sl-color-text));
 }
 
-.kutzen-project-icon {
+.sl-markdown-content .kutzen-project-icon {
   display: block;
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
   flex-shrink: 0;
 }
 
-.kutzen-project-icon--svg {
+.sl-markdown-content .kutzen-project-icon--svg {
   color: var(--sl-color-text-accent);
-  padding: 4px;
+  padding: 3px;
 }
 
-.kutzen-project-card p {
-  margin: 0;
-  color: var(--sl-color-gray-2);
+.sl-markdown-content .kutzen-project-card p {
+  margin: 0 !important;
+  color: var(--text-secondary, var(--sl-color-gray-2));
   font-size: 0.95rem;
+  line-height: 1.55;
 }
 
-.kutzen-project-link {
-  margin-top: auto;
+.sl-markdown-content .kutzen-project-link {
+  margin-top: auto !important;
+  padding-top: 0.35rem;
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--sl-color-text-accent);
+}
+
+/* Mermaid diagrams */
+.sl-markdown-content pre.mermaid {
+  background: transparent;
+  border: 0;
+  padding: 0.5rem 0;
+  text-align: center;
+  overflow-x: auto;
 }
