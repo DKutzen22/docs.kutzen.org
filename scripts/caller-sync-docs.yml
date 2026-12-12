@@ -1,6 +1,7 @@
 # Reference workflow for upstream repos (PHANTOM, Pharos, Synapse)
 # Place at .github/workflows/sync-docs.yml in the upstream repository and
-# configure DOCS_DISPATCH_TOKEN (PAT with repo scope for docs.kutzen.org).
+# configure DOCS_DISPATCH_TOKEN as a fine-grained PAT scoped ONLY to
+# DKutzen22/docs.kutzen.org with Contents: Read and write.
 
 name: Trigger docs.kutzen.org sync
 
@@ -11,12 +12,14 @@ on:
     paths:
       - "docs/**"
 
+permissions: {}
+
 jobs:
   dispatch:
     runs-on: ubuntu-latest
     steps:
       - name: Dispatch sync-docs to docs.kutzen.org
-        uses: peter-evans/repository-dispatch@v3
+        uses: peter-evans/repository-dispatch@ff45666b9427631e3450c54a1bcbee4d9ff4d7c0 # v3
         with:
           token: ${{ secrets.DOCS_DISPATCH_TOKEN }}
           repository: DKutzen22/docs.kutzen.org
