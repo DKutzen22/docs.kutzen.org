@@ -77,6 +77,21 @@ header.header .kutzen-brand-link:hover {
   color: var(--navbar-hover);
 }
 
+/* Use text highlight instead of solid block fill on active sidebar link */
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  background-color: transparent;
+  color: var(--sl-color-text-accent);
+  font-weight: 600;
+}
+
+/* Guarantee only the active theme logo is visible */
+[data-theme='light'] .logo-dark,
+[data-theme='dark'] .logo-light {
+  display: none !important;
+}
+
 h1,
 h2,
 h3,

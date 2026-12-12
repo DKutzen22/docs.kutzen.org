@@ -11,3 +11,12 @@
 /llms-full.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=300
+
+/logo-light.svg
+  Cache-Control: public, max-age=31536000, immutable
+
+/logo-dark.svg
+  Cache-Control: public, max-age=31536000, immutable
+
+/icons/*
+  Cache-Control: public, max-age=31536000, immutable

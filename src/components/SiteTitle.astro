@@ -1,11 +1,24 @@
 ---
-// Custom Starlight SiteTitle matching kutzen.org branding + docs subdomain pill
+import fs from 'node:fs';
+import path from 'node:path';
+
+const loadLogo = (filename: string, extraClass: string) => {
+  const raw = fs.readFileSync(path.resolve(process.cwd(), 'public', filename), 'utf8');
+  return raw
+    .replace(/<\?xml[\s\S]*?\?>\s*/i, '')
+    .replace(/<!--[\s\S]*?-->\s*/g, '')
+    .replace(/\s+(?:width|height)="[^"]*"/gi, '')
+    .replace(/<svg\b([^>]*)>/i, `<svg class="kutzen-logo ${extraClass}" width="31" height="22" aria-hidden="true"$1>`);
+};
+
+const logoLight = loadLogo('logo-light.svg', 'logo-light');
+const logoDark = loadLogo('logo-dark.svg', 'logo-dark');
 ---
 
 <div class="kutzen-site-title">
   <a href="/" class="kutzen-brand-link" aria-label="docs.kutzen.org home">
-    <img src="/logo-light.svg" alt="" class="kutzen-logo logo-light" aria-hidden="true" />
-    <img src="/logo-dark.svg" alt="" class="kutzen-logo logo-dark" aria-hidden="true" />
+    <Fragment set:html={logoLight} />
+    <Fragment set:html={logoDark} />
     <span class="kutzen-name">Dalton Kutzen</span>
   </a>
 </div>
@@ -34,32 +47,10 @@
     color: var(--sl-color-text-accent);
   }
 
-  .kutzen-logo {
+  .kutzen-brand-link :global(.kutzen-logo) {
+    width: 31px;
     height: 22px;
-    width: auto;
     display: block;
     flex-shrink: 0;
-  }
-
-  .kutzen-sep {
-    color: var(--sl-color-text);
-    opacity: 0.45;
-    font-size: 0.95rem;
-  }
-
-  .kutzen-docs-pill {
-    font-family: var(--font-mono, 'IBM Plex Mono', monospace);
-    font-size: 0.78rem;
-    font-weight: 500;
-    color: var(--sl-color-text-accent);
-    background-color: var(--sl-color-accent-low);
-    padding: 0.14rem 0.52rem;
-    border-radius: 999px;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .kutzen-docs-pill:hover {
-    color: var(--sl-color-text);
   }
 </style>

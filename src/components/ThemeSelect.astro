@@ -4,7 +4,6 @@
 
 <button
   type="button"
-  id="kutzen-theme-toggle"
   class="kutzen-theme-btn"
   role="switch"
   aria-checked="false"
@@ -21,8 +20,8 @@
 
 <script is:inline>
   (() => {
-    const btn = document.getElementById('kutzen-theme-toggle');
-    if (!btn) return;
+    const buttons = document.querySelectorAll('.kutzen-theme-btn');
+    if (!buttons.length) return;
 
     const getCookieTheme = () => {
       const m = document.cookie.match(/(?:^|; )kutzen-theme=([^;]*)/);
@@ -32,14 +31,17 @@
 
     const setTheme = (theme) => {
       document.documentElement.dataset.theme = theme;
-      btn.setAttribute('aria-checked', String(theme === 'dark'));
+      document.querySelectorAll('.kutzen-theme-btn').forEach((btn) => {
+        btn.setAttribute('aria-checked', String(theme === 'dark'));
+      });
       try {
         localStorage.setItem('starlight-theme', theme);
         localStorage.setItem('theme', theme);
       } catch {}
-      const domain = location.hostname.endsWith('.kutzen.org') || location.hostname === 'kutzen.org'
-        ? '; domain=.kutzen.org'
-        : '';
+      const domain =
+        location.hostname.endsWith('.kutzen.org') || location.hostname === 'kutzen.org'
+          ? '; domain=.kutzen.org'
+          : '';
       document.cookie = `kutzen-theme=${encodeURIComponent(theme)}; path=/; max-age=31536000; SameSite=Lax${domain}`;
     };
 
@@ -48,9 +50,13 @@
       (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
     setTheme(initial);
 
-    btn.addEventListener('click', () => {
-      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-      setTheme(current === 'dark' ? 'light' : 'dark');
+    buttons.forEach((btn) => {
+      if (btn.dataset.themeBound === 'true') return;
+      btn.dataset.themeBound = 'true';
+      btn.addEventListener('click', () => {
+        const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+        setTheme(current === 'dark' ? 'light' : 'dark');
+      });
     });
   })();
 </script>
