@@ -1,0 +1,64 @@
+name: Deploy docs.kutzen.org to Cloudflare Pages
+
+on:
+  schedule:
+    # Daily at 13:30 UTC (6:30 AM MST / 7:30 AM MDT)
+    - cron: "30 13 * * *"
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  repository_dispatch:
+    types: [sync-docs]
+  workflow_dispatch:
+    inputs:
+      sync_upstream:
+        description: "Run sparse-checkout sync from upstream repos before building"
+        required: false
+        type: boolean
+        default: false
+
+concurrency:
+  group: docs-pages-deploy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      deployments: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync upstream documentation
+        env:
+          SYNC_UPSTREAM_DOCS: "true"
+        run: npm run sync-docs
+
+      - name: Typecheck
+        run: npm run check
+
+      - name: Build Starlight site
+        run: npm run build
+
+      - name: Deploy to Cloudflare Pages
+        if: github.event_name != 'pull_request'
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=docs-kutzen-org

@@ -1,0 +1,160 @@
+/* ==========================================================================
+   Enforce kutzen-brand.css Colors & Typography in Astro Starlight
+   ========================================================================== */
+
+:root {
+  --sl-font: var(--font-body, 'Nunito', system-ui, sans-serif);
+  --sl-font-mono: var(--font-mono, 'IBM Plex Mono', ui-monospace, monospace);
+}
+
+:root,
+:root[data-theme='light'] {
+  --sl-color-white: #212529;
+  --sl-color-gray-1: #212529;
+  --sl-color-gray-2: #495057;
+  --sl-color-gray-3: #596068;
+  --sl-color-gray-4: #adb5bd;
+  --sl-color-gray-5: #dee2e6;
+  --sl-color-gray-6: #f8f9fa;
+  --sl-color-black: #ffffff;
+
+  --sl-color-bg: var(--bg-page, #ffffff);
+  --sl-color-bg-nav: var(--navbar-bg, #2c3e50);
+  --sl-color-bg-sidebar: var(--bg-surface, #f8f9fa);
+  --sl-color-bg-inline-code: var(--bg-muted, #ecf0f1);
+  --sl-color-hairline: var(--border-subtle, #dee2e6);
+  --sl-color-hairline-light: var(--border-subtle, #dee2e6);
+  --sl-color-hairline-shade: var(--border-subtle, #dee2e6);
+
+  --sl-color-text: var(--text-primary, #212529);
+  --sl-color-text-accent: var(--accent-text, #087c65);
+  --sl-color-accent-low: var(--accent-soft, rgba(24, 188, 156, 0.12));
+  --sl-color-accent: var(--accent, #18bc9c);
+  --sl-color-accent-high: var(--accent-hover, #087c65);
+}
+
+:root[data-theme='dark'] {
+  --sl-color-white: #ffffff;
+  --sl-color-gray-1: #dee2e6;
+  --sl-color-gray-2: #b0b0b0;
+  --sl-color-gray-3: #8c959f;
+  --sl-color-gray-4: #555555;
+  --sl-color-gray-5: #3b3b3b;
+  --sl-color-gray-6: #2b2b2b;
+  --sl-color-black: #222222;
+
+  --sl-color-bg: var(--bg-page, #222222);
+  --sl-color-bg-nav: var(--navbar-bg, #375a7f);
+  --sl-color-bg-sidebar: var(--bg-surface, #2b2b2b);
+  --sl-color-bg-inline-code: var(--bg-muted, #343434);
+  --sl-color-hairline: var(--border-subtle, #3b3b3b);
+  --sl-color-hairline-light: var(--border-subtle, #3b3b3b);
+  --sl-color-hairline-shade: var(--border-subtle, #3b3b3b);
+
+  --sl-color-text: var(--text-primary, #ffffff);
+  --sl-color-text-accent: var(--accent-text, #7ee2c0);
+  --sl-color-accent-low: var(--accent-soft, rgba(0, 188, 140, 0.16));
+  --sl-color-accent: var(--accent, #00bc8c);
+  --sl-color-accent-high: var(--accent-hover, #7ee2c0);
+}
+
+/* Match kutzen.org navbar chrome on Starlight's top header */
+header.header {
+  background-color: var(--navbar-bg);
+  color: var(--navbar-text);
+  border-bottom-color: transparent;
+}
+
+header.header a,
+header.header .kutzen-brand-link,
+header.header starlight-theme-select,
+header.header button[data-open-modal] {
+  color: var(--navbar-text);
+}
+
+header.header a:hover,
+header.header .kutzen-brand-link:hover {
+  color: var(--navbar-hover);
+}
+
+h1,
+h2,
+h3,
+h4,
+.sl-markdown-content h1,
+.sl-markdown-content h2,
+.sl-markdown-content h3 {
+  font-family: var(--font-heading, 'Raleway', system-ui, sans-serif);
+}
+
+/* Landing page project cards with repo icons */
+.kutzen-projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.kutzen-project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1.25rem;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.5rem;
+  background-color: var(--sl-color-bg-nav);
+  color: var(--sl-color-text);
+  text-decoration: none;
+  transition: border-color 180ms ease;
+}
+
+.kutzen-project-card:hover {
+  border-color: var(--sl-color-accent);
+}
+
+.kutzen-project-card > * {
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.kutzen-project-head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.kutzen-project-head > * {
+  margin: 0 !important;
+}
+
+.kutzen-project-head h3 {
+  margin: 0 !important;
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.kutzen-project-icon {
+  display: block;
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.kutzen-project-icon--svg {
+  color: var(--sl-color-text-accent);
+  padding: 4px;
+}
+
+.kutzen-project-card p {
+  margin: 0;
+  color: var(--sl-color-gray-2);
+  font-size: 0.95rem;
+}
+
+.kutzen-project-link {
+  margin-top: auto;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--sl-color-text-accent);
+}

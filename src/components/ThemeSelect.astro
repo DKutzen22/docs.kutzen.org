@@ -1,0 +1,80 @@
+---
+// Custom Starlight ThemeSelect matching kutzen.org / shelf.kutzen.org toggle switch
+---
+
+<button
+  type="button"
+  id="kutzen-theme-toggle"
+  class="kutzen-theme-btn"
+  role="switch"
+  aria-checked="false"
+  title="Toggle dark mode"
+  aria-label="Toggle dark mode"
+>
+  <svg class="icon-moon" width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+    <path d="M11 4a4 4 0 0 1 0 8H8a5 5 0 0 0 2-4 5 5 0 0 0-2-4zm-6 8a4 4 0 1 1 0-8 4 4 0 0 1 0 8M0 8a5 5 0 0 0 5 5h6a5 5 0 0 0 0-10H5a5 5 0 0 0-5 5" />
+  </svg>
+  <svg class="icon-sun" width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+    <path d="M5 3a5 5 0 0 0 0 10h6a5 5 0 0 0 0-10zm6 9a4 4 0 1 1 0-8 4 4 0 0 1 0 8" />
+  </svg>
+</button>
+
+<script is:inline>
+  (() => {
+    const btn = document.getElementById('kutzen-theme-toggle');
+    if (!btn) return;
+
+    const getCookieTheme = () => {
+      const m = document.cookie.match(/(?:^|; )kutzen-theme=([^;]*)/);
+      const val = m ? decodeURIComponent(m[1]) : null;
+      return val === 'dark' || val === 'light' ? val : null;
+    };
+
+    const setTheme = (theme) => {
+      document.documentElement.dataset.theme = theme;
+      btn.setAttribute('aria-checked', String(theme === 'dark'));
+      try {
+        localStorage.setItem('starlight-theme', theme);
+        localStorage.setItem('theme', theme);
+      } catch {}
+      const domain = location.hostname.endsWith('.kutzen.org') || location.hostname === 'kutzen.org'
+        ? '; domain=.kutzen.org'
+        : '';
+      document.cookie = `kutzen-theme=${encodeURIComponent(theme)}; path=/; max-age=31536000; SameSite=Lax${domain}`;
+    };
+
+    const initial =
+      getCookieTheme() ||
+      (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+    setTheme(initial);
+
+    btn.addEventListener('click', () => {
+      const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      setTheme(current === 'dark' ? 'light' : 'dark');
+    });
+  })();
+</script>
+
+<style>
+  .kutzen-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: 0;
+    padding: 0.35rem;
+    border-radius: 0.25rem;
+    color: var(--navbar-text, var(--sl-color-text));
+    cursor: pointer;
+    transition: color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .kutzen-theme-btn:hover {
+    color: var(--navbar-hover, var(--sl-color-text-accent));
+  }
+
+  :global([data-theme='light']) .icon-sun,
+  :global([data-theme='dark']) .icon-moon {
+    display: none;
+  }
+</style>
