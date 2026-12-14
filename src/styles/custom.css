@@ -194,3 +194,12 @@ h4,
   text-align: center;
   overflow-x: auto;
 }
+
+/* Tighten vertical spacing between splash hero and Projects section */
+html[data-has-hero] .hero {
+  padding-block: 1.5rem 1.25rem;
+}
+
+html[data-has-hero] .sl-markdown-content > h2:first-child {
+  margin-top: 0;
+}

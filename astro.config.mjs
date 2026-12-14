@@ -10,7 +10,8 @@ export default defineConfig({
   },
   integrations: [
     starlight({
-      title: 'docs.kutzen.org',
+      title: 'Dalton Kutzen',
+      titleDelimiter: '-',
       description: 'Unified technical documentation for PHANTOM, Pharos, and Synapse.',
       favicon: '/favicon.svg',
       components: {
