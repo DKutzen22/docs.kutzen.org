@@ -3,6 +3,32 @@ import Default from '@astrojs/starlight/components/Footer.astro';
 ---
 
 <Default {...Astro.props}><slot /></Default>
+<div class="kutzen-docs-license">
+  <span>© {new Date().getUTCFullYear()} Dalton Kutzen</span>
+  <span>·</span>
+  <a href="https://www.kutzen.org/license.html">Licensing</a>
+</div>
+
+<style>
+  .kutzen-docs-license {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    font-size: var(--sl-text-xs);
+    color: var(--sl-color-gray-3);
+  }
+  .kutzen-docs-license a {
+    color: var(--sl-color-text-accent);
+    text-decoration: none;
+  }
+  .kutzen-docs-license a:hover {
+    text-decoration: underline;
+  }
+</style>
 
 <script>
   import mermaid from 'mermaid';
